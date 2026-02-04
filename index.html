@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhaskar Pathak - Certified Databricks Data Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'data-dark': '#0a0e27',
+                        'data-navy': '#111827',
+                        'data-slate': '#1e293b',
+                        'data-blue': '#0ea5e9',
+                        'data-teal': '#06b6d4',
+                        'data-cyan': '#22d3ee',
+                        'data-purple': '#8b5cf6',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #111827 50%, #1e293b 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.3), 0 0 40px rgba(6, 182, 212, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(14, 165, 233, 0.4), 0 0 60px rgba(6, 182, 212, 0.3);
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(6, 182, 212, 0.8);
+            }
+        }
+        
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .terminal-window {
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .timeline-line {
+            position: relative;
+        }
+        
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #0ea5e9, #06b6d4, #22d3ee);
+        }
+        
+        .skill-tag {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background: rgba(14, 165, 233, 0.2);
+            border-color: rgba(14, 165, 233, 0.6);
+            transform: scale(1.05);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .section-divider {
+            background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.5), transparent);
+            height: 1px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="text-gray-100 antialiased">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-data-dark/80 backdrop-blur-lg border-b border-data-blue/20 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="text-xl font-bold gradient-text">BP</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="text-gray-300 hover:text-data-cyan transition">Home</a>
+                    <a href="#impact" class="text-gray-300 hover:text-data-cyan transition">Impact</a>
+                    <a href="#projects" class="text-gray-300 hover:text-data-cyan transition">Projects</a>
+                    <a href="#skills" class="text-gray-300 hover:text-data-cyan transition">Skills</a>
+                    <a href="#experience" class="text-gray-300 hover:text-data-cyan transition">Experience</a>
+                    <a href="#contact" class="text-gray-300 hover:text-data-cyan transition">Contact</a>
+                </div>
+                <a href="https://www.linkedin.com/in/bhaskar-pathak-3650a6165" target="_blank" class="bg-gradient-to-r from-data-blue to-data-teal px-4 py-2 rounded-lg text-white font-semibold hover:shadow-lg hover:shadow-data-blue/50 transition">
+                    Connect
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-block">
+                        <span class="bg-gradient-to-r from-data-blue/20 to-data-teal/20 border border-data-blue/40 px-4 py-2 rounded-full text-sm font-semibold text-data-cyan">
+                            ✨ Certified Databricks Data Engineer
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
+                        <span class="block text-white">Bhaskar Pathak</span>
+                        <span class="block gradient-text mt-2">Architecting Scalable Data Ecosystems</span>
+                    </h1>
+                    
+                    <p class="text-xl text-gray-300 leading-relaxed">
+                        From <span class="text-data-cyan font-semibold">Legacy Silos</span> to <span class="text-data-cyan font-semibold">Cloud-Native Intelligence</span>
+                    </p>
+                    
+                    <p class="text-lg text-gray-400 leading-relaxed">
+                        Certified Databricks Data Engineer specialized in processing <span class="text-data-teal font-bold">12M+ record datasets</span>, 
+                        optimizing ETL pipelines by <span class="text-data-teal font-bold">10x</span>, and building low-code frameworks 
+                        for the future of <span class="text-data-teal font-bold">Azure Fabric</span>.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="bg-gradient-to-r from-data-blue to-data-teal px-8 py-4 rounded-lg text-white font-semibold hover:shadow-xl hover:shadow-data-blue/50 transition transform hover:scale-105">
+                            View Projects
+                        </a>
+                        <a href="#contact" class="border-2 border-data-blue px-8 py-4 rounded-lg text-data-cyan font-semibold hover:bg-data-blue/10 transition">
+                            Get in Touch
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center space-x-6 pt-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-green-400 rounded-full pulse-glow"></div>
+                            <span class="text-gray-400 text-sm">Available for Consulting</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative floating">
+                    <div class="terminal-window p-6">
+                        <div class="flex space-x-2 mb-4">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <div class="font-mono text-sm space-y-2">
+                            <div class="text-data-cyan">$ whoami</div>
+                            <div class="text-gray-300 pl-4">bhaskar-pathak</div>
+                            <div class="text-data-cyan mt-4">$ cat experience.txt</div>
+                            <div class="text-gray-300 pl-4">6 years in Data Engineering</div>
+                            <div class="text-data-cyan mt-4">$ ls certifications/</div>
+                            <div class="text-gray-300 pl-4">databricks-data-engineer-associate.cert</div>
+                            <div class="text-gray-300 pl-4">big-data-engineer-trendy-tech.cert</div>
+                            <div class="text-data-cyan mt-4">$ echo $SPECIALIZATION</div>
+                            <div class="text-gray-300 pl-4">Azure | Databricks | PySpark | ETL</div>
+                            <div class="text-data-cyan mt-4">$ █</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Impact Dashboard -->
+    <section id="impact" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+                    <span class="gradient-text">Data Impact Dashboard</span>
+                </h2>
+                <p class="text-xl text-gray-400">Measurable outcomes that drive business value</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Metric 1 -->
+                <div class="terminal-window p-8 text-center card-hover">
+                    <div class="text-6xl font-bold gradient-text counter mb-4">10x</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">ETL Performance</h3>
+                    <p class="text-gray-400">Boosting efficiency via Databricks and PySpark optimizations</p>
+                    <div class="mt-6 w-full bg-gray-700 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-data-blue to-data-teal h-2 rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+                
+                <!-- Metric 2 -->
+                <div class="terminal-window p-8 text-center card-hover">
+                    <div class="text-6xl font-bold gradient-text counter mb-4">90%</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Less Manual Effort</h3>
+                    <p class="text-gray-400">Through automated validation and Great Expectations frameworks</p>
+                    <div class="mt-6 w-full bg-gray-700 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-data-blue to-data-teal h-2 rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+                
+                <!-- Metric 3 -->
+                <div class="terminal-window p-8 text-center card-hover">
+                    <div class="text-6xl font-bold gradient-text counter mb-4">12M</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Records Processed</h3>
+                    <p class="text-gray-400">Architected end-to-end analytics platforms for large-scale data</p>
+                    <div class="mt-6 w-full bg-gray-700 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-data-blue to-data-teal h-2 rounded-full" style="width: 95%"></div>
+                    </div>
+                </div>
+                
+                <!-- Metric 4 -->
+                <div class="terminal-window p-8 text-center card-hover">
+                    <div class="text-6xl font-bold gradient-text counter mb-4">80%</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Lower Complexity</h3>
+                    <p class="text-gray-400">Achieved through strategic ADF migrations and modern architectures</p>
+                    <div class="mt-6 w-full bg-gray-700 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-data-blue to-data-teal h-2 rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="section-divider"></div>
+    </div>
+
+    <!-- Project Case Studies -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+                    <span class="gradient-text">Project Deep Dives</span>
+                </h2>
+                <p class="text-xl text-gray-400">Real-world solutions with measurable impact</p>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- Project 1 -->
+                <div class="terminal-window p-8 card-hover">
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-data-blue to-data-teal rounded-xl flex items-center justify-center text-2xl font-bold">
+                                1
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-white mb-4">Automated Analytics Platform</h3>
+                            
+                            <div class="grid md:grid-cols-3 gap-6 mb-6">
+                                <div>
+                                    <div class="text-sm text-data-cyan font-semibold mb-2">🔴 PROBLEM</div>
+                                    <p class="text-gray-400">Manual processing of 12M retrospective medical records with high error rates and inconsistent data quality checks.</p>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-data-cyan font-semibold mb-2">💡 SOLUTION</div>
+                                    <p class="text-gray-400">Built end-to-end automated platform using Databricks, PySpark, and Great Expectations for data validation and curation.</p>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-data-cyan font-semibold mb-2">✅ RESULT</div>
+                                    <p class="text-gray-400">100% data curation rate with zero anomalies, reducing processing time from weeks to hours.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">Databricks</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">PySpark</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">Great Expectations</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">Delta Lake</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">Azure Data Factory</span>
+                            </div>
+                            
+                            <div class="font-mono text-sm bg-data-dark/50 p-4 rounded-lg border border-data-blue/20">
+                                <div class="text-gray-500"># Sample Pipeline Architecture</div>
+                                <div class="text-data-cyan">source_data <span class="text-gray-500">→</span> bronze_layer <span class="text-gray-500">→</span> silver_layer <span class="text-gray-500">→</span> gold_layer</div>
+                                <div class="text-gray-400 pl-4">↓ validate() ↓ transform() ↓ curate()</div>
+                                <div class="text-green-400 pl-4">✓ 12M records processed | ✓ 0 anomalies detected</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="terminal-window p-8 card-hover">
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-data-teal to-data-purple rounded-xl flex items-center justify-center text-2xl font-bold">
+                                2
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-white mb-4">Legacy to Cloud Migration</h3>
+                            
+                            <div class="grid md:grid-cols-3 gap-6 mb-6">
+                                <div>
+                                    <div class="text-sm text-data-cyan font-semibold mb-2">🔴 PROBLEM</div>
+                                    <p class="text-gray-400">On-premise SQL Server and SSIS workflows causing bottlenecks, maintenance overhead, and limited scalability.</p>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-data-cyan font-semibold mb-2">💡 SOLUTION</div>
+                                    <p class="text-gray-400">Executed comprehensive migration to Azure Data Factory and Databricks with parallel processing capabilities.</p>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-data-cyan font-semibold mb-2">✅ RESULT</div>
+                                    <p class="text-gray-400">Zero downtime migration, 10x faster processing, and 80% reduction in infrastructure complexity.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">Azure Data Factory</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">Databricks</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">SQL Server</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">SSIS</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">Azure DevOps</span>
+                            </div>
+                            
+                            <div class="font-mono text-sm bg-data-dark/50 p-4 rounded-lg border border-data-blue/20">
+                                <div class="text-gray-500"># Migration Strategy</div>
+                                <div class="text-red-400">Before: On-Premise SSIS <span class="text-gray-500">(Sequential Processing)</span></div>
+                                <div class="text-green-400">After: Azure ADF + Databricks <span class="text-gray-500">(Parallel Processing)</span></div>
+                                <div class="text-data-cyan pl-4">→ Performance: 10x improvement</div>
+                                <div class="text-data-cyan pl-4">→ Downtime: 0 minutes</div>
+                                <div class="text-data-cyan pl-4">→ Cost Savings: 40% reduction</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="terminal-window p-8 card-hover">
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 bg-gradient-to-br from-data-purple to-data-blue rounded-xl flex items-center justify-center text-2xl font-bold">
+                                3
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-white mb-4">The No-Code Framework</h3>
+                            
+                            <div class="grid md:grid-cols-3 gap-6 mb-6">
+                                <div>
+                                    <div class="text-sm text-data-cyan font-semibold mb-2">🔴 PROBLEM</div>
+                                    <p class="text-gray-400">Repetitive ETL pipeline development requiring custom code for each data source, slowing down delivery times.</p>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-data-cyan font-semibold mb-2">💡 SOLUTION</div>
+                                    <p class="text-gray-400">Developed config-driven orchestration framework using PySpark, enabling non-technical teams to build pipelines.</p>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-data-cyan font-semibold mb-2">✅ RESULT</div>
+                                    <p class="text-gray-400">90% reduction in development time, empowering business analysts to create pipelines without engineering support.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">PySpark</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">Python</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">JSON Config</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">Azure Fabric</span>
+                                <span class="skill-tag px-3 py-1 rounded-full text-xs font-semibold text-data-cyan">Delta Lake</span>
+                            </div>
+                            
+                            <div class="font-mono text-sm bg-data-dark/50 p-4 rounded-lg border border-data-blue/20">
+                                <div class="text-gray-500"># Config-Driven Pipeline Example</div>
+                                <div class="text-gray-400">{</div>
+                                <div class="text-gray-400 pl-4">"source": "sql_database",</div>
+                                <div class="text-gray-400 pl-4">"transformations": ["clean", "validate", "enrich"],</div>
+                                <div class="text-gray-400 pl-4">"destination": "delta_lake",</div>
+                                <div class="text-gray-400 pl-4">"schedule": "daily"</div>
+                                <div class="text-gray-400">}</div>
+                                <div class="text-green-400 mt-2">✓ No code required | ✓ Full automation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="section-divider"></div>
+    </div>
+
+    <!-- Technical DNA (Skills) -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+                    <span class="gradient-text">Technical DNA</span>
+                </h2>
+                <p class="text-xl text-gray-400">A comprehensive toolkit for modern data engineering</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Big Data & Cloud -->
+                <div class="terminal-window p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="text-3xl mr-4">☁️</div>
+                        <h3 class="text-2xl font-bold text-white">Big Data & Cloud</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Databricks</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Azure Fabric</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Azure Data Factory</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Azure DevOps</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Delta Lake</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Hadoop</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Apache Spark</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Azure Synapse</span>
+                    </div>
+                </div>
+                
+                <!-- Languages & Frameworks -->
+                <div class="terminal-window p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="text-3xl mr-4">💻</div>
+                        <h3 class="text-2xl font-bold text-white">Languages & Tools</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Python</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">PySpark</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">SQL</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">T-SQL</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Pandas</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">NumPy</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Git</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">REST APIs</span>
+                    </div>
+                </div>
+                
+                <!-- Governance & Security -->
+                <div class="terminal-window p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="text-3xl mr-4">🔒</div>
+                        <h3 class="text-2xl font-bold text-white">Governance & Security</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">HIPAA Compliance</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">GDPR</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Data Encryption</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Great Expectations</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Data Quality</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">CI/CD</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Unit Testing</span>
+                        <span class="skill-tag px-4 py-2 rounded-lg text-sm font-semibold text-data-cyan">Azure Security</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Skills Grid -->
+            <div class="mt-12 terminal-window p-8">
+                <h3 class="text-xl font-bold text-white mb-6">Core Competencies</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="flex items-start space-x-3">
+                        <div class="text-data-cyan text-xl">▹</div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">ETL Pipeline Optimization</h4>
+                            <p class="text-gray-400 text-sm">Performance tuning and scalability improvements</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="text-data-cyan text-xl">▹</div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">Data Architecture Design</h4>
+                            <p class="text-gray-400 text-sm">Building scalable, maintainable data systems</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="text-data-cyan text-xl">▹</div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">Cloud Migration Strategies</h4>
+                            <p class="text-gray-400 text-sm">Seamless transition from legacy to cloud</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="text-data-cyan text-xl">▹</div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">Data Quality Frameworks</h4>
+                            <p class="text-gray-400 text-sm">Automated validation and monitoring</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="text-data-cyan text-xl">▹</div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">Performance Tuning</h4>
+                            <p class="text-gray-400 text-sm">Query optimization and resource management</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="text-data-cyan text-xl">▹</div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">Agile Development</h4>
+                            <p class="text-gray-400 text-sm">Sprint planning and iterative delivery</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="section-divider"></div>
+    </div>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+                    <span class="gradient-text">Professional Journey</span>
+                </h2>
+                <p class="text-xl text-gray-400">6 years of driving data transformation across industries</p>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- Experience 1 -->
+                <div class="flex">
+                    <div class="relative pr-8 timeline-line">
+                        <div class="w-4 h-4 bg-data-cyan rounded-full absolute left-0 top-2 -ml-2 border-4 border-data-dark"></div>
+                    </div>
+                    <div class="terminal-window p-8 flex-1 card-hover">
+                        <div class="flex flex-wrap justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Engineer Lead</h3>
+                                <p class="text-data-cyan font-semibold text-lg">Persistent Systems</p>
+                            </div>
+                            <div class="text-gray-400 font-mono text-sm">2021 - Present</div>
+                        </div>
+                        <div class="space-y-3 text-gray-400">
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Led development of automated analytics platform processing 12M+ retrospective medical records with 100% curation rate</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Architected config-driven ETL framework reducing pipeline development time by 90%</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Implemented Great Expectations for data quality validation, achieving zero anomaly detection</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Mentored team of 5 junior engineers in Databricks and PySpark best practices</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="bg-data-blue/20 text-data-cyan px-3 py-1 rounded-full text-xs">Databricks</span>
+                            <span class="bg-data-blue/20 text-data-cyan px-3 py-1 rounded-full text-xs">Azure Fabric</span>
+                            <span class="bg-data-blue/20 text-data-cyan px-3 py-1 rounded-full text-xs">PySpark</span>
+                            <span class="bg-data-blue/20 text-data-cyan px-3 py-1 rounded-full text-xs">Python</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 2 -->
+                <div class="flex">
+                    <div class="relative pr-8 timeline-line">
+                        <div class="w-4 h-4 bg-data-teal rounded-full absolute left-0 top-2 -ml-2 border-4 border-data-dark"></div>
+                    </div>
+                    <div class="terminal-window p-8 flex-1 card-hover">
+                        <div class="flex flex-wrap justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Senior Software Engineer</h3>
+                                <p class="text-data-cyan font-semibold text-lg">Beckman Coulter</p>
+                            </div>
+                            <div class="text-gray-400 font-mono text-sm">2019 - 2021</div>
+                        </div>
+                        <div class="space-y-3 text-gray-400">
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Executed zero-downtime migration from on-premise SQL Server/SSIS to Azure Data Factory and Databricks</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Optimized ETL pipelines achieving 10x performance improvement through parallel processing</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Reduced infrastructure complexity by 80% through strategic cloud architecture design</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Implemented CI/CD pipelines using Azure DevOps for automated deployments</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="bg-data-teal/20 text-data-teal px-3 py-1 rounded-full text-xs">Azure Data Factory</span>
+                            <span class="bg-data-teal/20 text-data-teal px-3 py-1 rounded-full text-xs">Databricks</span>
+                            <span class="bg-data-teal/20 text-data-teal px-3 py-1 rounded-full text-xs">SQL Server</span>
+                            <span class="bg-data-teal/20 text-data-teal px-3 py-1 rounded-full text-xs">Azure DevOps</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 3 -->
+                <div class="flex">
+                    <div class="relative pr-8 timeline-line">
+                        <div class="w-4 h-4 bg-data-purple rounded-full absolute left-0 top-2 -ml-2 border-4 border-data-dark"></div>
+                    </div>
+                    <div class="terminal-window p-8 flex-1 card-hover">
+                        <div class="flex flex-wrap justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Software Engineer</h3>
+                                <p class="text-data-cyan font-semibold text-lg">Capgemini</p>
+                            </div>
+                            <div class="text-gray-400 font-mono text-sm">2018 - 2019</div>
+                        </div>
+                        <div class="space-y-3 text-gray-400">
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Developed and maintained ETL pipelines for enterprise data warehousing solutions</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Built data integration solutions connecting multiple source systems to centralized repositories</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Implemented data quality checks and validation frameworks ensuring 99.9% accuracy</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="text-data-cyan mt-1">▹</div>
+                                <p>Collaborated with cross-functional teams to gather requirements and deliver solutions</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="bg-data-purple/20 text-data-purple px-3 py-1 rounded-full text-xs">SQL</span>
+                            <span class="bg-data-purple/20 text-data-purple px-3 py-1 rounded-full text-xs">SSIS</span>
+                            <span class="bg-data-purple/20 text-data-purple px-3 py-1 rounded-full text-xs">Python</span>
+                            <span class="bg-data-purple/20 text-data-purple px-3 py-1 rounded-full text-xs">Data Warehousing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="section-divider"></div>
+    </div>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+                    <span class="gradient-text">Education & Certifications</span>
+                </h2>
+                <p class="text-xl text-gray-400">Continuous learning and professional development</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <!-- Certification 1 -->
+                <div class="terminal-window p-8 card-hover">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl flex items-center justify-center text-3xl">
+                            🎓
+                        </div>
+                        <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-semibold">CERTIFIED</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Databricks Data Engineer Associate</h3>
+                    <p class="text-data-cyan font-semibold mb-4">Databricks</p>
+                    <p class="text-gray-400 mb-6">
+                        Official certification demonstrating expertise in building production-grade data pipelines 
+                        using Databricks, Apache Spark, and Delta Lake.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-data-blue/20 text-data-cyan px-3 py-1 rounded-full text-xs">PySpark</span>
+                        <span class="bg-data-blue/20 text-data-cyan px-3 py-1 rounded-full text-xs">Delta Lake</span>
+                        <span class="bg-data-blue/20 text-data-cyan px-3 py-1 rounded-full text-xs">ETL</span>
+                        <span class="bg-data-blue/20 text-data-cyan px-3 py-1 rounded-full text-xs">Data Engineering</span>
+                    </div>
+                </div>
+                
+                <!-- Certification 2 -->
+                <div class="terminal-window p-8 card-hover">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center text-3xl">
+                            📊
+                        </div>
+                        <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-semibold">CERTIFIED</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Big Data Engineer</h3>
+                    <p class="text-data-cyan font-semibold mb-4">Trendy Tech</p>
+                    <p class="text-gray-400 mb-6">
+                        Comprehensive certification covering Hadoop ecosystem, Spark, Kafka, and modern 
+                        big data processing frameworks.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-data-teal/20 text-data-teal px-3 py-1 rounded-full text-xs">Hadoop</span>
+                        <span class="bg-data-teal/20 text-data-teal px-3 py-1 rounded-full text-xs">Apache Spark</span>
+                        <span class="bg-data-teal/20 text-data-teal px-3 py-1 rounded-full text-xs">Kafka</span>
+                        <span class="bg-data-teal/20 text-data-teal px-3 py-1 rounded-full text-xs">Big Data</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Education -->
+            <div class="terminal-window p-8">
+                <div class="flex items-start space-x-6">
+                    <div class="flex-shrink-0">
+                        <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-4xl">
+                            🎓
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-white mb-2">Bachelor of Engineering in Mechanical Engineering</h3>
+                        <p class="text-data-cyan font-semibold text-lg mb-4">Nitte Meenakshi Institute of Technology</p>
+                        <p class="text-gray-400 mb-4">
+                            Strong foundation in analytical thinking, problem-solving, and engineering principles 
+                            that translate seamlessly into data engineering and system design.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-data-purple/20 text-data-purple px-3 py-1 rounded-full text-xs">Engineering</span>
+                            <span class="bg-data-purple/20 text-data-purple px-3 py-1 rounded-full text-xs">Problem Solving</span>
+                            <span class="bg-data-purple/20 text-data-purple px-3 py-1 rounded-full text-xs">Analytics</span>
+                            <span class="bg-data-purple/20 text-data-purple px-3 py-1 rounded-full text-xs">System Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="section-divider"></div>
+    </div>
+
+    <!-- Call to Action -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="terminal-window p-12 text-center neon-border">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-6">
+                    <span class="gradient-text">Ready to Optimize Your Data Architecture?</span>
+                </h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    Let's discuss how I can help transform your data infrastructure and drive measurable business outcomes.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+                    <a href="https://www.linkedin.com/in/bhaskar-pathak-3650a6165" target="_blank" class="bg-gradient-to-r from-data-blue to-data-teal px-8 py-4 rounded-lg text-white font-semibold hover:shadow-xl hover:shadow-data-blue/50 transition transform hover:scale-105 flex items-center space-x-2">
+                        <span>💼</span>
+                        <span>Connect on LinkedIn</span>
+                    </a>
+                    <a href="mailto:bhaskar.pathak@example.com" class="border-2 border-data-blue px-8 py-4 rounded-lg text-data-cyan font-semibold hover:bg-data-blue/10 transition flex items-center space-x-2">
+                        <span>📧</span>
+                        <span>Send an Email</span>
+                    </a>
+                </div>
+                
+                <div class="font-mono text-sm text-gray-400 bg-data-dark/50 p-6 rounded-lg border border-data-blue/20 inline-block">
+                    <div class="text-data-cyan mb-2">$ bhaskar.availability --status</div>
+                    <div class="flex items-center justify-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full pulse-glow"></div>
+                        <span class="text-green-400">Available for consulting and full-time opportunities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-data-blue/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold gradient-text mb-4">Bhaskar Pathak</h3>
+                    <p class="text-gray-400">Certified Databricks Data Engineer specializing in cloud-native data solutions.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+                    <div class="space-y-2">
+                        <a href="#hero" class="block text-gray-400 hover:text-data-cyan transition">Home</a>
+                        <a href="#impact" class="block text-gray-400 hover:text-data-cyan transition">Impact</a>
+                        <a href="#projects" class="block text-gray-400 hover:text-data-cyan transition">Projects</a>
+                        <a href="#experience" class="block text-gray-400 hover:text-data-cyan transition">Experience</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Connect</h3>
+                    <div class="space-y-2">
+                        <a href="https://www.linkedin.com/in/bhaskar-pathak-3650a6165" target="_blank" class="block text-gray-400 hover:text-data-cyan transition">LinkedIn</a>
+                        <a href="mailto:bhaskar.pathak@example.com" class="block text-gray-400 hover:text-data-cyan transition">Email</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-divider mb-8"></div>
+            
+            <div class="text-center text-gray-400 text-sm">
+                <p>&copy; 2026 Bhaskar Pathak. Architecting the future of data, one pipeline at a time.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll behavior for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.card-hover, .terminal-window').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+
+        // Add active state to navigation
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`nav a[href="#${sectionId}"]`);
+
+                if (navLink && scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navLink.classList.add('text-data-cyan');
+                } else if (navLink) {
+                    navLink.classList.remove('text-data-cyan');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
